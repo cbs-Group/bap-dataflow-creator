@@ -1,9 +1,5 @@
 {
   "app.title": "BW Dataflow Creator",
-  "layer.corporate_memory": "Corporate Memory",
-  "layer.transformation": "Transformation Layer",
-  "layer.propagation": "Propagation Layer",
-  "layer.reporting": "Reporting Layer",
 
   "field.source_name": "Source technical name",
   "field.source_description": "Source description",
@@ -20,7 +16,7 @@
 
   "issue.missing_field": "Required field \"{field}\" is empty.",
   "issue.invalid_layer": "Unknown layer \"{value}\".",
-  "issue.invalid_level": "Invalid level \"{value}\" (allowed: 1–4).",
+  "issue.invalid_level": "Invalid level \"{value}\" (allowed: 1–{max}).",
   "issue.layer_level_mismatch": "Layer \"{layer}\" does not match level {level}.",
   "issue.unknown_tlogo": "Unknown TLOGO \"{tlogo}\" – default icon is used.",
   "issue.unknown_subtype": "Unknown subtype \"{subtype}\" of {tlogo} – icon of {tlogo} is used.",
@@ -28,5 +24,5 @@
   "issue.duplicate_connection": "Connection {source} → {target} already exists in row {first_row}.",
   "issue.conflicting_type": "{name} has different types ({first} / {other}); {first} is used.",
   "issue.conflicting_description": "{name} has different descriptions; \"{first}\" is used.",
-  "issue.conflicting_level": "{name} is in several layers ({first} / {other}); {first} is used."
+  "issue.conflicting_level": "{name} is in several layers (level {first} / {other}); level {first} is used."
 }

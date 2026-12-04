@@ -32,19 +32,22 @@ Eine Zeile = eine Verbindung Quelle → Ziel. Felder:
 | Technischer Name Ziel | z. B. `ZSD_O01` |
 | Beschreibung Ziel | Freitext |
 | TLOGO Ziel | z. B. `ADSO` |
-| Layer | Corporate Memory, Transformation Layer, Propagation Layer, Reporting Layer |
-| Level | 1 = Corporate Memory, 2 = Transformation Layer, 3 = Propagation Layer, 4 = Reporting Layer |
+| Layer | Layer des Ziels im gewählten Layer-Modell, Standard: Staging, Harmonization, Transformation, Propagation, Reporting Layer |
+| Level | Position des Layers im Layer-Modell, Standard: 1 = Staging Layer … 5 = Reporting Layer |
 | Kommentar | Freitext, optional im Diagramm anzeigbar |
 
 - Beliebig viele Quellen und Ziele (1..n), ein Objekt kann mehrfach vorkommen (gleicher technischer Name = gleicher Knoten).
 - Layer und Level sind gekoppelt: Auswahl des einen setzt das andere.
+- **Layer-Modelle** sind wählbar (vorab, pro Projekt): `src/dataflow_creator/resources/layer_models.json`.
+  Standard = 5 Layer (oben); dazu LSA++ und klassische LSA als Vorschläge (`"verified": false`, von Daniel zu bestätigen).
+  Level = Position des Layers im Modell. Eigene Modelle haben dieselbe JSON-Struktur.
 - Erfassung direkt in einer Tabelle in der UI; zusätzlich **Import/Export als CSV und Excel (.xlsx)** sowie Speichern/Laden eines Projekts (JSON).
 - Validierung: Pflichtfelder, unbekannter TLOGO → Warnung + Default-Icon.
 
 ### Diagramm
 - Knoten = BW-Objekt: Icon (über TLOGO) + technischer Name + Beschreibung.
 - Pfeile zwischen Quelle und Ziel; Layer-übergreifende Verbindungen klar sichtbar.
-- Layout: Spalten bzw. Bänder je Level (1 → 4), Quellen ohne Level (z. B. DataSources, Quellsysteme) davor.
+- Layout: **immer von oben nach unten**; waagerechte Bänder je Level (1 → n des Layer-Modells), Quellen ohne Level (z. B. DataSources, Quellsysteme) ganz oben.
 - Layer-Bänder farblich hinterlegt und beschriftet.
 - Kreuzungen von Pfeilen möglichst vermeiden (einfache Sortierung der Knoten je Spalte genügt für V1).
 - Modernes, ruhiges Erscheinungsbild; die Icons haben bereits einen einheitlichen Stil.
@@ -52,7 +55,7 @@ Eine Zeile = eine Verbindung Quelle → Ziel. Felder:
 ### Sprache
 - UI auf **Deutsch und Englisch**, umschaltbar zur Laufzeit.
 - Alle UI-Texte über `src/dataflow_creator/i18n/{de,en}.json`, keine fest eingebauten Strings.
-- Objekttyp-Bezeichnungen kommen zweisprachig aus `tlogo_icons.json`.
+- Objekttyp-Bezeichnungen kommen zweisprachig aus `tlogo_icons.json`, Layer-Bezeichnungen aus `layer_models.json`.
 
 ## Icons und TLOGO-Mapping
 - Icons: `src/dataflow_creator/resources/icons/*.svg` (50 Stück, 64×64-ViewBox, Dateinamen = SAP-Originalnamen).
@@ -73,7 +76,7 @@ Eine Zeile = eine Verbindung Quelle → Ziel. Felder:
 
 ## Roadmap (Vorschlag)
 1. Datenmodell + TLOGO-Icon-Auflösung + Tests
-2. Layout-Algorithmus (Level-Spalten) + Tests
+2. Layer-Modelle (wählbar) + Layout-Algorithmus (Level-Bänder, oben → unten) + Tests
 3. Diagramm-Darstellung in der UI + SVG/PNG-Export
 4. Eingabetabelle, Validierung, CSV/Excel-Import/-Export, Projekt speichern/laden
 5. DE/EN-Umschaltung

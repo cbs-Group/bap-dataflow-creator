@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from dataflow_creator.model import FlowRow, IssueCode, Layer
+from dataflow_creator.model import FlowRow, IssueCode
 
 I18N_DIR = Path(__file__).resolve().parents[1] / "src" / "dataflow_creator" / "i18n"
 LANGUAGES = ["de", "en"]
@@ -29,8 +29,7 @@ def test_languages_have_same_keys():
 @pytest.mark.parametrize("lang", LANGUAGES)
 def test_model_keys_are_translated(lang):
     texts = load(lang)
-    expected = {layer.i18n_key for layer in Layer}
-    expected |= {code.i18n_key for code in IssueCode}
+    expected = {code.i18n_key for code in IssueCode}
     expected |= {f"field.{f.name}" for f in fields(FlowRow)}
     assert expected <= texts.keys()
 

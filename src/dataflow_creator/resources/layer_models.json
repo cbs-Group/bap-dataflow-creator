@@ -1,0 +1,47 @@
+{
+  "_comment": "Selectable layer models. The level of a layer is its position (1-based). 'verified': false = proposal, still to be confirmed by Daniel.",
+  "default": "standard",
+  "models": [
+    {
+      "id": "standard",
+      "de": "Standard (5 Layer)",
+      "en": "Standard (5 layers)",
+      "verified": true,
+      "layers": [
+        {"key": "staging",        "de": "Staging Layer",        "en": "Staging Layer"},
+        {"key": "harmonization",  "de": "Harmonization Layer",  "en": "Harmonization Layer"},
+        {"key": "transformation", "de": "Transformation Layer", "en": "Transformation Layer"},
+        {"key": "propagation",    "de": "Propagation Layer",    "en": "Propagation Layer"},
+        {"key": "reporting",      "de": "Reporting Layer",      "en": "Reporting Layer"}
+      ]
+    },
+    {
+      "id": "lsa_plus_plus",
+      "de": "LSA++ (BW/4HANA)",
+      "en": "LSA++ (BW/4HANA)",
+      "verified": false,
+      "layers": [
+        {"key": "open_ods",          "de": "Open ODS Layer",              "en": "Open ODS Layer"},
+        {"key": "corporate_memory",  "de": "Corporate Memory",            "en": "Corporate Memory"},
+        {"key": "propagation",       "de": "Data Propagation Layer",      "en": "Data Propagation Layer"},
+        {"key": "architected_mart",  "de": "Architected Data Mart Layer", "en": "Architected Data Mart Layer"},
+        {"key": "virtual_mart",      "de": "Virtual Data Mart Layer",     "en": "Virtual Data Mart Layer"}
+      ]
+    },
+    {
+      "id": "lsa",
+      "de": "LSA (klassisch)",
+      "en": "LSA (classic)",
+      "verified": false,
+      "layers": [
+        {"key": "acquisition",       "de": "Data Acquisition Layer",            "en": "Data Acquisition Layer"},
+        {"key": "corporate_memory",  "de": "Corporate Memory",                  "en": "Corporate Memory"},
+        {"key": "harmonization",     "de": "Quality & Harmonization Layer",     "en": "Quality & Harmonization Layer"},
+        {"key": "propagation",       "de": "Data Propagation Layer",            "en": "Data Propagation Layer"},
+        {"key": "business_transformation", "de": "Business Transformation Layer", "en": "Business Transformation Layer"},
+        {"key": "reporting",         "de": "Reporting Layer",                   "en": "Reporting Layer"},
+        {"key": "virtualization",    "de": "Virtualization Layer",              "en": "Virtualization Layer"}
+      ]
+    }
+  ]
+}

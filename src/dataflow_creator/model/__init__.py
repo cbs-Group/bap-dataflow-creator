@@ -9,7 +9,7 @@ from dataflow_creator.model.dataflow import (
     object_key,
 )
 from dataflow_creator.model.issues import Issue, IssueCode, Severity
-from dataflow_creator.model.layer import Layer
+from dataflow_creator.model.layer import Layer, LayerModel, LayerModelCatalog, default_layer_models
 from dataflow_creator.model.object_types import (
     ObjectType,
     ObjectTypeCatalog,
@@ -26,10 +26,13 @@ __all__ = [
     "Issue",
     "IssueCode",
     "Layer",
+    "LayerModel",
+    "LayerModelCatalog",
     "ObjectType",
     "ObjectTypeCatalog",
     "Severity",
     "default_catalog",
+    "default_layer_models",
     "object_key",
     "parse_type_code",
 ]
