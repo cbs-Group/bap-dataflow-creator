@@ -1,0 +1,13 @@
+[project]
+name = "dataflow-creator"
+version = "0.1.0"
+description = "Graphical SAP BW data flow designer with PNG/SVG export"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
